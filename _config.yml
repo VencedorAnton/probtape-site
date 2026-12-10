@@ -1,0 +1,19 @@
+# Jekyll config for the public ProbTape pages (GitHub Pages).
+# These files are copied to the public repo VencedorAnton/probtape-site by
+# .github/workflows/publish-site.yml and served at https://vencedoranton.github.io/probtape-site/
+
+title: ProbTape
+description: Prediction market alerts for Kalshi and Polymarket data. Informational only.
+
+# Support address shown on the public pages; also the Play Console contact email.
+support_email: zabastron@gmail.com
+
+url: https://vencedoranton.github.io
+baseurl: /probtape-site
+theme: minima
+header_pages:
+  - privacy.md
+  - delete-data.md
+  - support.md
+exclude:
+  - README.md

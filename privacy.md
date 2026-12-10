@@ -1,0 +1,95 @@
+---
+layout: page
+title: Privacy Policy
+permalink: /privacy/
+---
+
+_Effective date: December 10, 2026 (updated for version 0.2)_
+
+This policy explains what the ProbTape Android app ("ProbTape", "we") collects, why, where it is
+stored, how long we keep it and how you can delete it. ProbTape has no user accounts with names,
+emails or passwords, no ads and no analytics.
+
+## Summary
+
+- Browsing markets requires **no personal data**. The app only downloads public market data.
+- When you **follow a market**, **send a test notification** or turn on **quiet hours** or the
+  **daily summary**, the app creates an anonymous identifier so the server can send you alerts.
+- We never sell your data and never use it for advertising.
+- You can delete everything at any time in **Settings → Delete my data**.
+
+## What we collect and why
+
+Nothing below is collected until you follow a market, send a test notification or turn on quiet
+hours or the daily summary.
+
+| Data | Why we need it |
+|---|---|
+| **Anonymous Firebase user ID** (a random identifier created by Firebase Anonymous Authentication) | Identifies your device to our server, so your watchlist and alert rules are yours. It is not linked to your name, email or phone number. |
+| **Firebase Cloud Messaging (FCM) token** | Lets our server deliver push notifications to your device. |
+| **Time zone** (for example `Europe/Berlin`) | Applies the daily notification limit (at most 20 per day), quiet hours and the daily summary to your local time. |
+| **Notification preferences** (quiet hours start and end, daily summary hour, date of the last summary) | Holds alerts during your quiet hours and sends at most one daily summary of your watchlist. |
+| **Watchlist** (the markets you follow and when you added them) | Shows your watchlist and decides which markets to check for you. |
+| **Alert rules** (market, threshold, time window, probability level, on/off) | Decides when to notify you. |
+| **Sent alerts log** (which rule fired, market, time and notification text) | Prevents duplicate notifications (at most one per rule every 30 minutes) and shows your recent alerts in the app's **Alerts** tab. |
+| **First-seen and last-seen dates** | Removes devices that stopped using the app (see Retention). |
+
+We do **not** collect your name, email, phone number, contacts, location, photos, files, payment
+information, advertising ID or browsing history. The app does not include analytics, crash reporting
+or advertising SDKs.
+
+**Network requests.** Like any internet service, our hosting provider receives your IP address when
+the app talks to our server. Our server does not store IP addresses in its database or its logs;
+request logs contain only the request method, path and response status.
+
+**On your device.** The app caches market data and your preferences (theme, onboarding completed)
+on your phone so it works offline; the home-screen widget reads this cache. This data is excluded
+from Android backups. When you use **Share**, the app draws the picture on your phone and hands it to
+the app you choose; nothing is uploaded to our server.
+
+## Where data is stored and who processes it
+
+- **Fly.io** runs our API server.
+- **Our Postgres database provider (Neon or Supabase)** stores the data listed above.
+- **Google Firebase** (Firebase Authentication and Firebase Cloud Messaging) creates the anonymous
+  ID and delivers notifications. Google processes this data under the
+  [Firebase privacy terms](https://firebase.google.com/support/privacy).
+
+These providers process data only to run ProbTape. All traffic between the app and our server is
+encrypted (HTTPS).
+
+Market data comes from the public Kalshi and Polymarket APIs. The app does not send any of your data
+to Kalshi or Polymarket; our server only downloads public market prices from them.
+
+## Retention
+
+- Your device record, watchlist and alert rules are kept until you delete them, or automatically
+  deleted after **180 days** without using the app.
+- The sent alerts log is deleted after **30 days**.
+- Encrypted backups made by our database provider expire on the provider's schedule (normally within
+  a few days).
+
+## Sharing
+
+We do not sell, rent or share your data with anyone, and we do not use it for advertising. Data is
+only processed by the service providers listed above to run the app, or disclosed if required by law.
+
+## How to delete your data
+
+Open **Settings → Delete my data** in the app. This immediately deletes your device record, FCM
+token, time zone, watchlist, alert rules and sent alerts log from our server, deletes your anonymous
+Firebase account and clears the app's local cache.
+
+If you no longer have the app installed, see [Delete your data]({{ '/delete-data/' | relative_url }}).
+
+## Children
+
+ProbTape is not directed to children under 18.
+
+## Changes
+
+If this policy changes, we will update this page and its effective date.
+
+## Contact
+
+Questions about privacy: [{{ site.support_email }}](mailto:{{ site.support_email }}).
