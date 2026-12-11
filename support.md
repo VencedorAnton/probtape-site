@@ -11,8 +11,7 @@ Need help with **ProbTape**? Email [{{ site.support_email }}](mailto:{{ site.sup
 ## FAQ
 
 **Where do the probabilities come from?**
-From the public market data of Kalshi and Polymarket. Each number is labeled "Data: Kalshi" or
-"Data: Polymarket". We show the midpoint between the best bid and ask when the spread is narrow
+From the public market data of Polymarket. Each number is labeled "Data: Polymarket". We show the midpoint between the best bid and ask when the spread is narrow
 (10 points or less), otherwise the last traded price. Prices refresh about once a minute.
 
 **Can I trade in ProbTape?**

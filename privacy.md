@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /privacy/
 ---
 
-_Effective date: December 10, 2026 (updated for version 0.2)_
+_Effective date: December 11, 2026 (updated for version 0.4.3)_
 
 This policy explains what the ProbTape Android app ("ProbTape", "we") collects, why, where it is
 stored, how long we keep it and how you can delete it. ProbTape has no user accounts with names,
@@ -27,12 +27,17 @@ hours or the daily summary.
 |---|---|
 | **Anonymous Firebase user ID** (a random identifier created by Firebase Anonymous Authentication) | Identifies your device to our server, so your watchlist and alert rules are yours. It is not linked to your name, email or phone number. |
 | **Firebase Cloud Messaging (FCM) token** | Lets our server deliver push notifications to your device. |
+| **App language** (for example `pt-BR`) | Writes notifications and the daily summary in your language. |
 | **Time zone** (for example `Europe/Berlin`) | Applies the daily notification limit (at most 20 per day), quiet hours and the daily summary to your local time. |
 | **Notification preferences** (quiet hours start and end, daily summary hour, date of the last summary) | Holds alerts during your quiet hours and sends at most one daily summary of your watchlist. |
 | **Watchlist** (the markets you follow and when you added them) | Shows your watchlist and decides which markets to check for you. |
 | **Alert rules** (market, threshold, time window, probability level, on/off) | Decides when to notify you. |
 | **Sent alerts log** (which rule fired, market, time and notification text) | Prevents duplicate notifications (at most one per rule every 30 minutes) and shows your recent alerts in the app's **Alerts** tab. |
 | **First-seen and last-seen dates** | Removes devices that stopped using the app (see Retention). |
+
+**Search.** When you search, the words you type are sent to our server to find matching markets.
+They are not stored, not written to logs and not linked to your device (search requests carry no
+sign-in token).
 
 We do **not** collect your name, email, phone number, contacts, location, photos, files, payment
 information, advertising ID or browsing history. The app does not include analytics, crash reporting
@@ -58,14 +63,17 @@ the app you choose; nothing is uploaded to our server.
 These providers process data only to run ProbTape. All traffic between the app and our server is
 encrypted (HTTPS).
 
-Market data comes from the public Kalshi and Polymarket APIs. The app does not send any of your data
-to Kalshi or Polymarket; our server only downloads public market prices from them.
+Market data comes from the public Polymarket API. The app does not send any of your data to
+Polymarket; our server only downloads public market prices from it.
 
 ## Retention
 
 - Your device record, watchlist and alert rules are kept until you delete them, or automatically
   deleted after **180 days** without using the app.
 - The sent alerts log is deleted after **30 days**.
+- After you delete your data, we keep only your anonymous Firebase user ID with the time of deletion
+  for **2 days**, so a request that was still on its way from your phone cannot create a new record.
+  It is linked to nothing else and is then removed automatically.
 - Encrypted backups made by our database provider expire on the provider's schedule (normally within
   a few days).
 
@@ -78,7 +86,9 @@ only processed by the service providers listed above to run the app, or disclose
 
 Open **Settings → Delete my data** in the app. This immediately deletes your device record, FCM
 token, time zone, watchlist, alert rules and sent alerts log from our server, deletes your anonymous
-Firebase account and clears the app's local cache.
+Firebase account and clears the app's local cache. If a step on the phone fails (for example the
+anonymous account cannot be deleted while offline), the app tells you; your data on our server is
+deleted regardless. Only a short-lived deletion marker is kept (see Retention).
 
 If you no longer have the app installed, see [Delete your data]({{ '/delete-data/' | relative_url }}).
 
