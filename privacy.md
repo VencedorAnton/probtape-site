@@ -45,7 +45,9 @@ or advertising SDKs.
 
 **Network requests.** Like any internet service, our hosting provider receives your IP address when
 the app talks to our server. Our server does not store IP addresses in its database or its logs;
-request logs contain only the request method, path and response status.
+request logs contain only the request method, path and response status. Google's Firebase services
+(anonymous sign-in and push delivery) also receive your IP address when the app talks to them and
+handle it under Google's own terms.
 
 **On your device.** The app caches market data and your preferences (theme, onboarding completed)
 on your phone so it works offline; the home-screen widget reads this cache. This data is excluded
@@ -84,11 +86,16 @@ only processed by the service providers listed above to run the app, or disclose
 
 ## How to delete your data
 
-Open **Settings → Delete my data** in the app. This immediately deletes your device record, FCM
-token, time zone, watchlist, alert rules and sent alerts log from our server, deletes your anonymous
-Firebase account and clears the app's local cache. If a step on the phone fails (for example the
-anonymous account cannot be deleted while offline), the app tells you; your data on our server is
-deleted regardless. Only a short-lived deletion marker is kept (see Retention).
+Open **Settings → Delete my data** in the app. When our server confirms, your device record, FCM
+token, time zone, watchlist, alert rules and sent alerts log are deleted from our database. If the
+server cannot be reached, nothing is deleted and the app says so; try again when you are online.
+
+After the server step, the app also tries to delete your anonymous Firebase account and push token
+and clears its local cache. If one of these phone-side steps fails (for example without a
+connection), the app tells you, and uninstalling the app removes what is left on the phone. Data
+that Google's Firebase services keep about the anonymous account or the app installation is
+handled under Google's own retention rules. Only a short-lived deletion marker is kept on our
+server (see Retention), and our database provider's backups expire on their own schedule.
 
 If you no longer have the app installed, see [Delete your data]({{ '/delete-data/' | relative_url }}).
 

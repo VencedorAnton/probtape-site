@@ -13,14 +13,18 @@ ProbTape has no user accounts with names or emails; data is tied to an anonymous
 2. Go to **Settings**.
 3. Tap **Delete my data** and confirm.
 
-This immediately and permanently deletes from our server:
+When our server confirms the request, it deletes from our database:
 
 - your anonymous device record (Firebase user ID, FCM push token, time zone, first/last seen dates),
 - your watchlist,
 - your alert rules,
 - the log of alerts sent to you.
 
-It also deletes your anonymous Firebase account and clears the app's local cache on your phone.
+If the server cannot be reached, nothing is deleted and the app says so: try again when you are
+online. After the server step, the app also tries to delete your anonymous Firebase account and push
+token and clears its local cache on your phone. If a phone-side step fails, the app tells you, and
+uninstalling the app removes what is left on the phone. Data that Google's Firebase services keep
+about the anonymous account or the app installation follows Google's own retention rules.
 Public market data (prices and charts) is not personal data and is not affected.
 
 ## Without the app
