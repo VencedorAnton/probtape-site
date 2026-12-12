@@ -16,7 +16,8 @@ emails or passwords, no ads and no analytics.
 - When you **follow a market**, **send a test notification** or turn on **quiet hours** or the
   **daily summary**, the app creates an anonymous identifier so the server can send you alerts.
 - We never sell your data and never use it for advertising.
-- You can delete everything at any time in **Settings → Delete my data**.
+- You can delete your watchlist, alerts and device record at any time in **Settings → Delete my
+  data**.
 
 ## What we collect and why
 
@@ -76,8 +77,8 @@ Polymarket; our server only downloads public market prices from it.
 - After you delete your data, we keep only your anonymous Firebase user ID with the time of deletion
   for **2 days**, so a request that was still on its way from your phone cannot create a new record.
   It is linked to nothing else and is then removed automatically.
-- Encrypted backups made by our database provider expire on the provider's schedule (normally within
-  a few days).
+- If our database provider holds encrypted backups, deleted data remains in them until they expire
+  under the provider's retention rules.
 
 ## Sharing
 
@@ -88,14 +89,17 @@ only processed by the service providers listed above to run the app, or disclose
 
 Open **Settings → Delete my data** in the app. When our server confirms, your device record, FCM
 token, time zone, watchlist, alert rules and sent alerts log are deleted from our database. If the
-server cannot be reached, nothing is deleted and the app says so; try again when you are online.
+app gets no confirmation (for example, the connection drops), it says the deletion was not
+confirmed; the server may or may not have finished, and trying again is always safe.
 
 After the server step, the app also tries to delete your anonymous Firebase account and push token
 and clears its local cache. If one of these phone-side steps fails (for example without a
-connection), the app tells you, and uninstalling the app removes what is left on the phone. Data
+connection), the app tells you; clearing the app's storage in Android settings, or uninstalling the
+app, removes what is left on the phone. Data
 that Google's Firebase services keep about the anonymous account or the app installation is
 handled under Google's own retention rules. Only a short-lived deletion marker is kept on our
-server (see Retention), and our database provider's backups expire on their own schedule.
+server (see Retention), and any backups held by our database provider expire under its
+retention rules.
 
 If you no longer have the app installed, see [Delete your data]({{ '/delete-data/' | relative_url }}).
 
