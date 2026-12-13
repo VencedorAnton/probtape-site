@@ -31,6 +31,7 @@ hours or the daily summary.
 | **App language** (for example `pt-BR`) | Writes notifications and the daily summary in your language. |
 | **Time zone** (for example `Europe/Berlin`) | Applies the daily notification limit (at most 20 per day), quiet hours and the daily summary to your local time. |
 | **Notification preferences** (quiet hours start and end, daily summary hour, date of the last summary) | Holds alerts during your quiet hours and sends at most one daily summary of your watchlist. |
+| **Text and time of your last daily summary** | Shows that summary at the top of your notification history in the app. |
 | **Watchlist** (the markets you follow and when you added them) | Shows your watchlist and decides which markets to check for you. |
 | **Alert rules** (market, threshold, time window, probability level, on/off) | Decides when to notify you. |
 | **Sent alerts log** (which rule fired, market, time and notification text) | Prevents duplicate notifications (at most one per rule every 30 minutes) and shows your recent alerts in the app's **Alerts** tab. |
@@ -73,7 +74,7 @@ Polymarket; our server only downloads public market prices from it.
 
 - Your device record, watchlist and alert rules are kept until you delete them, or automatically
   deleted after **180 days** without using the app.
-- The sent alerts log is deleted after **30 days**.
+- The sent alerts log, and the text of your last daily summary, are deleted after **30 days**.
 - After you delete your data, we keep only your anonymous Firebase user ID with the time of deletion
   for **2 days**, so a request that was still on its way from your phone cannot create a new record.
   It is linked to nothing else and is then removed automatically.
